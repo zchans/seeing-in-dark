@@ -1,0 +1,13 @@
+# 生成的数据：可由 scripts/generate_data.py + 配置中的种子完全复现
+data/
+
+# 私人与课程材料（含个人信息、课程文件），不进入仓库
+docs/archive/
+
+# Python / 环境
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+report/report.html

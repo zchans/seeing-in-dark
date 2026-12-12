@@ -1,0 +1,87 @@
+{
+  "base_config": "configs/main.json",
+  "stage2_metrics": "results/stage2/metrics.json",
+  "stage3_metrics": "results/stage3/metrics.json",
+  "stage3_config": "configs/stage3.json",
+  "grouping": {
+    "tune_rooms": 100,
+    "iou_threshold": 0.5,
+    "per_density_family": "B 3D DBSCAN, retuned",
+    "families": {
+      "B 3D DBSCAN, retuned": {
+        "method": "dbscan",
+        "eps": [
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ],
+        "min_samples": [
+          5,
+          10,
+          20
+        ],
+        "z_scale": [
+          1.0
+        ]
+      },
+      "D DBSCAN, height compressed": {
+        "method": "dbscan",
+        "eps": [
+          0.2,
+          0.3,
+          0.4
+        ],
+        "min_samples": [
+          5,
+          10,
+          20
+        ],
+        "z_scale": [
+          0.5,
+          0.25
+        ]
+      },
+      "E DBSCAN, floor plane only": {
+        "method": "dbscan",
+        "eps": [
+          0.1,
+          0.15,
+          0.2,
+          0.3
+        ],
+        "min_samples": [
+          5,
+          10,
+          20
+        ],
+        "z_scale": [
+          0.0
+        ]
+      },
+      "F HDBSCAN": {
+        "method": "hdbscan",
+        "min_cluster_size": [
+          10,
+          20,
+          40
+        ]
+      }
+    }
+  },
+  "geometric": {
+    "tune_rooms": 200,
+    "penalties": [
+      0.0,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0
+    ]
+  }
+}

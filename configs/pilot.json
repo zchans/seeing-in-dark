@@ -1,0 +1,46 @@
+{
+  "seed_ranges": {
+    "train": [0, 100000],
+    "val": [100000, 200000],
+    "test": [200000, 300000]
+  },
+  "pilot": {
+    "n_train": 140,
+    "n_test": 60,
+    "n_visualize": 20
+  },
+  "room": {
+    "size": [6.0, 6.0, 3.0],
+    "n_objects": [3, 6],
+    "margin": 0.15,
+    "wall_clearance": 0.2
+  },
+  "objects": {
+    "classes": ["sphere", "cube", "cylinder", "cone", "pyramid"],
+    "scale": [0.3, 1.0],
+    "aspect": [0.6, 1.5]
+  },
+  "scanner": {
+    "sensor": "hdl32e",
+    "height": [0.5, 1.5],
+    "clearance": 0.3,
+    "r_min": 0.3,
+    "noise_std": 0.0,
+    "dropout": 0.0
+  },
+  "sensors": {
+    "hdl32e": {"n_lines": 32, "vfov": [-30.67, 10.67], "n_cols": 1800},
+    "vlp16": {"n_lines": 16, "vfov": [-15.0, 15.0], "n_cols": 900}
+  },
+  "features": {
+    "min_points": 10,
+    "d2_pairs": 2000,
+    "normal_knn": 10
+  },
+  "model": {
+    "n_estimators": 300
+  },
+  "eval": {
+    "bin_edges": [5, 10, 20, 50, 200, null]
+  }
+}

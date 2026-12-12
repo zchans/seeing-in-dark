@@ -1,0 +1,131 @@
+{
+  "base_config": "configs/main.json",
+  "stage2_metrics": "results/stage2/metrics.json",
+  "main_regime": "augmented",
+  "reference_model": "gradient_boosting",
+  "ablation_models": [
+    "random_forest",
+    "gradient_boosting"
+  ],
+  "ablation_extra_features": [
+    "n_points",
+    "distance"
+  ],
+  "train_room_sizes": [
+    250,
+    500,
+    1000,
+    1750,
+    3500
+  ],
+  "train_size_subset_seed": 0,
+  "occlusion_edges": [
+    0.0,
+    0.05,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "alpha": 0.05,
+  "challenge": {
+    "seed_range": [
+      300000,
+      300050
+    ],
+    "rooms_per_category": 10,
+    "occlusion": {
+      "pairs_per_room": 3,
+      "target_distance": [
+        2.0,
+        2.6
+      ],
+      "occluder_distance": [
+        0.9,
+        1.3
+      ],
+      "occluder_shapes": [
+        "cube",
+        "cylinder"
+      ],
+      "occluder_scale": [
+        0.8,
+        1.0
+      ],
+      "target_occlusion": [
+        0.5,
+        0.9
+      ]
+    },
+    "crowded": {
+      "objects_per_room": 6,
+      "gap": 0.02,
+      "scanner_distance": [
+        1.5,
+        2.5
+      ]
+    },
+    "far": {
+      "objects_per_room": 4,
+      "min_distance": 5.5
+    },
+    "small": {
+      "objects_per_room": 6,
+      "scale": [
+        0.15,
+        0.3
+      ]
+    },
+    "out_of_range": {
+      "objects_per_room": 4,
+      "large_scale": [
+        1.0,
+        1.4
+      ],
+      "flat_aspect": [
+        0.4,
+        0.6
+      ],
+      "tall_aspect": [
+        1.5,
+        2.0
+      ]
+    },
+    "thinnings": [
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "dbscan": {
+    "tune_rooms": 100,
+    "plane_dist": [
+      0.03,
+      0.05,
+      0.07
+    ],
+    "eps": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "min_samples": [
+      5,
+      10,
+      20
+    ],
+    "iou_threshold": 0.5,
+    "eval_models": [
+      "random_forest",
+      "gradient_boosting"
+    ]
+  },
+  "occluded_if_at_least": 0.05
+}

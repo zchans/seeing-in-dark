@@ -1,0 +1,24 @@
+{
+  "base_config": "configs/main.json",
+  "stage2_metrics": "results/stage2/metrics.json",
+  "stage3_metrics": "results/stage3/metrics.json",
+  "stage5_metrics": "results/stage5/metrics.json",
+  "preregistered_on": "2026-11-23",
+  "note": "最终测试只运行一次；以下全部比较在运行前登记，运行后不再增减。主分析为梯度提升（48 维，原计划的主方法）；加轮廓特征是对阶段 5 在 dev 上发现的验证性检验。",
+  "primary": "gradient_boosting/base",
+  "secondary": "gradient_boosting/ring",
+  "models": ["knn/base", "random_forest/base", "gradient_boosting/base", "mlp/base",
+             "random_forest/ring", "gradient_boosting/ring"],
+  "comparisons": [
+    ["random_forest/base", "knn/base"],
+    ["gradient_boosting/base", "knn/base"],
+    ["mlp/base", "knn/base"],
+    ["gradient_boosting/base", "random_forest/base"],
+    ["mlp/base", "random_forest/base"],
+    ["mlp/base", "gradient_boosting/base"],
+    ["gradient_boosting/ring", "gradient_boosting/base"],
+    ["random_forest/ring", "random_forest/base"]
+  ],
+  "calibrated_models": ["gradient_boosting/base", "gradient_boosting/ring"],
+  "system": {"A_model": "gradient_boosting/base", "G_model": "gradient_boosting/ring"}
+}

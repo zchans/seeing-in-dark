@@ -1,0 +1,27 @@
+{
+  "base_config": "configs/main.json",
+  "stage2_metrics": "results/stage2/metrics.json",
+  "stage3_metrics": "results/stage3/metrics.json",
+  "model": "gradient_boosting",
+  "rooms": {
+    "range": "val",
+    "offset": 500,
+    "n": 6
+  },
+  "densities": [
+    [
+      1,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "animation": {
+    "fps": 12,
+    "sweep_frames": 48,
+    "hold_frames": 24
+  },
+  "stage5_metrics": "results/stage5/metrics.json"
+}
